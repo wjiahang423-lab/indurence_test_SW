@@ -1,0 +1,123 @@
+{
+  "connection": {
+    "can_backend": "PCAN",
+    "can_channel": "PCAN_USBBUS1",
+    "can_bitrate": "500000",
+    "can_fd": "CAN FD",
+    "can_fd_preset": "500K/2M  (f_clock=40M)",
+    "eth_ip": "192.168.1.1",
+    "eth_port": 5555,
+    "eth_mode": "TCP",
+    "eth_timeout": 2
+  },
+  "variables": [
+    {
+      "name": "HSM",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": false,
+        "a2l_name": "ACU_HSM_Status",
+        "address": "0xfeeebab2"
+      },
+      "data_type": "uint8",
+      "unit": "",
+      "threshold_low": 0.0,
+      "threshold_high": 1.0,
+      "enabled": true,
+      "id": "3a6d7d99-565a-442f-ba2e-abb5a76c207a"
+    },
+    {
+      "name": "Close_Sam_Flag",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": false,
+        "a2l_name": "Close_Sam_Flag",
+        "address": "0xfeeeb912"
+      },
+      "data_type": "uint8",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": null,
+      "enabled": true,
+      "id": "16f3feee-eb0e-42fa-950a-fde550e8c7ba"
+    },
+    {
+      "name": "DvEol_ObsTempIn_Cg904Temp_s16",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": false,
+        "a2l_name": "DvEol_ObsTempIn_Cg904Temp_s16",
+        "address": "0xfeeeba10"
+      },
+      "data_type": "uint16",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": 60.0,
+      "enabled": true,
+      "id": "13ac76dd-e824-4336-9a65-6f57d3750304"
+    },
+    {
+      "name": "DvEol_ObsTempIn_Cg904_2Temp_s16",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": false,
+        "a2l_name": "DvEol_ObsTempIn_Cg904_2Temp_s16",
+        "address": "0xfeeeba12"
+      },
+      "data_type": "uint16",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": null,
+      "enabled": true,
+      "id": "0d22f792-5690-4bd3-83d3-ea7ec949e605"
+    },
+    {
+      "name": "DvEol_ObsIMUIn_Sma720AccelerateXdata_f32",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": true,
+        "a2l_name": "DvEol_ObsIMUIn_Sma720AccelerateXdata_f32",
+        "address": "0xfeeeb978"
+      },
+      "data_type": "uint8",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": null,
+      "enabled": true,
+      "id": "50f14198-c13c-4d7a-9d76-69ab72c7b292"
+    },
+    {
+      "name": "DvEol_ObsIMUIn_Sma720AccelerateYdata_f32",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": true,
+        "a2l_name": "DvEol_ObsIMUIn_Sma720AccelerateYdata_f32",
+        "address": "0xfeeeb97c"
+      },
+      "data_type": "uint8",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": null,
+      "enabled": true,
+      "id": "67a672c4-3987-4246-84a3-833c33297a0a"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "connection": {
+    "can_backend": "PCAN",
+    "can_channel": "PCAN_USBBUS1",
+    "can_bitrate": "500000",
+    "can_fd": "CAN FD",
+    "can_fd_preset": "500K/2M  (f_clock=40M)",
+    "eth_ip": "192.168.1.1",
+    "eth_port": 5555,
+    "eth_mode": "TCP",
+    "eth_timeout": 2
+  },
+  "variables": [
+    {
+      "name": "DvEol_ObsIMUIn_Sma720AccelerateXdata_f32",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": false,
+        "a2l_name": "DvEol_ObsIMUIn_Sma720AccelerateXdata_f32",
+        "address": "0xfeeeb978"
+      },
+      "data_type": "uint8",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": null,
+      "enabled": true,
+      "id": "31b06f38-8b44-4a39-a1d2-da588000f088"
+    },
+    {
+      "name": "DvEol_ObsIMUIn_Sma720AccelerateYdata_f32",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": false,
+        "a2l_name": "DvEol_ObsIMUIn_Sma720AccelerateYdata_f32",
+        "address": "0xfeeeb97c"
+      },
+      "data_type": "uint8",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": null,
+      "enabled": true,
+      "id": "58c96316-88d8-4885-8ab5-227c0e452d92"
+    },
+    {
+      "name": "DvEol_ObsIMUIn_Sma760AccelerateXdata_f32",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": true,
+        "a2l_name": "DvEol_ObsIMUIn_Sma760AccelerateXdata_f32",
+        "address": "0xfeeeb980"
+      },
+      "data_type": "uint8",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": null,
+      "enabled": true,
+      "id": "f9ff704c-16bd-4ab0-804a-c610967e04b5"
+    },
+    {
+      "name": "DvEol_ObsIMUIn_Sma760AccelerateYdata_f32",
+      "comm_type": "CAN",
+      "protocol": "XCP",
+      "params": {
+        "can_id_send": "0x6C6",
+        "can_id_recv": "0x6C7",
+        "extended": false,
+        "a2l_name": "DvEol_ObsIMUIn_Sma760AccelerateYdata_f32",
+        "address": "0xfeeeb984"
+      },
+      "data_type": "uint8",
+      "unit": "",
+      "threshold_low": null,
+      "threshold_high": null,
+      "enabled": true,
+      "id": "193de2ea-a759-4762-af53-e961f0033092"
+    }
+  ]
+}

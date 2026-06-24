@@ -9,7 +9,7 @@ DB_PATH = Path(__file__).parent.parent / "data" / "test.db"
 class DataRecorder:
     def __init__(self, db_path: Path = DB_PATH):
         self.db_path = db_path
-        self.db_path.parent.mkdir(exist_ok=True)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._conn: Optional[sqlite3.Connection] = None
         self._buf: list = []
         self._session_id: Optional[int] = None
@@ -63,6 +63,8 @@ class DataRecorder:
 
     def end_session(self):
         if self._session_id:
+            # flush any buffered records before closing session
+            self._flush()
             self._conn.execute(
                 "UPDATE sessions SET end_time=? WHERE id=?",
                 (datetime.now().isoformat(), self._session_id)

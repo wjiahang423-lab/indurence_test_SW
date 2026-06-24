@@ -1,6 +1,6 @@
 import csv
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-                              QComboBox, QPushButton, QTableWidget,
+                              QPushButton, QTableWidget,
                               QTableWidgetItem, QHeaderView, QDateTimeEdit,
                               QFileDialog, QSplitter, QListWidget,
                               QListWidgetItem)
@@ -17,8 +17,8 @@ _HEADERS = ["时间", "变量名", "值", "单位", "低阈值", "高阈值", "�
 class HistoryPage(QWidget):
     def __init__(self, recorder: DataRecorder):
         super().__init__()
-        self.recorder    = recorder
-        self._var_info   = {}   # var_id → {name, unit, threshold_low, threshold_high}
+        self.recorder = recorder
+        self._var_info = {}   # var_id → {name, unit, threshold_low, threshold_high}
         self._export_rows = []
         self._build_ui()
 
@@ -27,27 +27,21 @@ class HistoryPage(QWidget):
         layout.setContentsMargins(8, 6, 8, 6)
         layout.setSpacing(6)
 
-        # ── 查询栏 ───────────────────────────────────────────────────────
+        # ── 查询栏（按时间区间查询所选变量）───────────────────────────────
         qbar = QHBoxLayout()
         qbar.setSpacing(6)
-        self.session_cb = QComboBox()
-        self.session_cb.setMinimumWidth(200)
         self.start_dt = QDateTimeEdit(QDateTime.currentDateTime().addSecs(-3600))
-        self.end_dt   = QDateTimeEdit(QDateTime.currentDateTime())
+        self.end_dt = QDateTimeEdit(QDateTime.currentDateTime())
         self.start_dt.setDisplayFormat("yyyy-MM-dd HH:mm:ss")
         self.end_dt.setDisplayFormat("yyyy-MM-dd HH:mm:ss")
-        self.query_btn   = QPushButton("查询")
-        self.export_btn  = QPushButton("导出 CSV")
-        self.refresh_btn = QPushButton("刷新会话")
-        qbar.addWidget(QLabel("会话:"))
-        qbar.addWidget(self.session_cb)
+        self.query_btn = QPushButton("查询")
+        self.export_btn = QPushButton("导出 CSV")
         qbar.addWidget(QLabel("开始:"))
         qbar.addWidget(self.start_dt)
         qbar.addWidget(QLabel("结束:"))
         qbar.addWidget(self.end_dt)
         qbar.addWidget(self.query_btn)
         qbar.addWidget(self.export_btn)
-        qbar.addWidget(self.refresh_btn)
         qbar.addStretch()
 
         # ── 左侧变量列表 + 右侧数据表 ───────────────────────────────────
@@ -78,20 +72,11 @@ class HistoryPage(QWidget):
 
         self.query_btn.clicked.connect(self._query)
         self.export_btn.clicked.connect(self._export)
-        self.refresh_btn.clicked.connect(self._refresh_sessions)
-        self._refresh_sessions()
 
     # ── 数据操作 ─────────────────────────────────────────────────────────────
-    def _refresh_sessions(self):
-        sessions = self.recorder.query_sessions()
-        self.session_cb.clear()
-        for sid, start, end, dur in sessions:
-            label = f"会话{sid}  {start[:16] if start else '?'}"
-            self.session_cb.addItem(label, sid)
-
     def _query(self):
         start = self.start_dt.dateTime().toString("yyyy-MM-ddTHH:mm:ss")
-        end   = self.end_dt.dateTime().toString("yyyy-MM-ddTHH:mm:ss")
+        end = self.end_dt.dateTime().toString("yyyy-MM-ddTHH:mm:ss")
         selected_ids = [self.var_list.item(i).data(Qt.UserRole)
                         for i in range(self.var_list.count())
                         if self.var_list.item(i).isSelected()]
@@ -155,8 +140,8 @@ class HistoryPage(QWidget):
             item.setData(Qt.UserRole, v.id)
             self.var_list.addItem(item)
             self._var_info[v.id] = {
-                "name":          v.name,
-                "unit":          v.unit,
-                "threshold_low":  v.threshold_low,
+                "name": v.name,
+                "unit": v.unit,
+                "threshold_low": v.threshold_low,
                 "threshold_high": v.threshold_high,
             }
